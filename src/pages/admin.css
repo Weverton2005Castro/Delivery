@@ -1,63 +1,192 @@
 .admin-page {
   min-height: 100vh;
-  background: #f6f7fb;
-  color: #111827;
+  background: var(--color-background);
+  color: var(--color-text-primary);
+}
+
+.topbar {
+  background: var(--color-background-alt);
+  border-bottom: 1px solid var(--color-border);
+  padding: 20px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.topbar-actions a {
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-normal);
+  font-weight: 500;
+  background: var(--color-background-muted);
+}
+
+.topbar-actions a:hover {
+  background: var(--color-primary-light);
+  color: var(--color-background-alt);
+}
+
+.logout-button {
+  background: var(--color-secondary);
+  color: var(--color-background-alt);
+  border: none;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-weight: 500;
+  transition: all var(--transition-normal);
+}
+
+.logout-button:hover {
+  background: var(--color-secondary-light);
+  box-shadow: var(--shadow-md);
 }
 
 .orders-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-  gap: 12px;
-  padding: 16px 24px 24px;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 20px;
+  padding: 24px 32px 32px;
+  max-width: 1400px;
+  margin: 0 auto;
 }
 
 .order-card {
-  background: #fff;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  padding: 12px;
+  background: var(--color-background-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-normal);
+}
+
+.order-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
 }
 
 .order-card header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-border-light);
 }
 
 .order-card h3 {
   margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-text-primary);
 }
 
 .status {
-  background: #e5e7eb;
+  background: var(--color-background-muted);
   border-radius: 999px;
-  padding: 4px 10px;
+  padding: 6px 12px;
   font-size: 12px;
   text-transform: capitalize;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
+}
+
+.status.active {
+  background: var(--color-primary-light);
+  color: var(--color-background-alt);
+  border-color: var(--color-primary);
+}
+
+.order-card p {
+  margin: 8px 0;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.order-card strong {
+  color: var(--color-text-primary);
+  font-weight: 600;
 }
 
 .order-card ul {
-  margin: 8px 0;
-  padding-left: 18px;
+  margin: 12px 0;
+  padding-left: 20px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.order-card li {
+  margin-bottom: 6px;
+  line-height: 1.4;
 }
 
 .status-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border-light);
 }
 
 .status-actions button {
-  border: 1px solid #d1d5db;
-  background: #fff;
-  border-radius: 8px;
-  padding: 6px 8px;
+  border: 1px solid var(--color-border);
+  background: var(--color-background-alt);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
   cursor: pointer;
   text-transform: capitalize;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  transition: all var(--transition-normal);
+}
+
+.status-actions button:hover {
+  background: var(--color-background-muted);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
 }
 
 .status-actions button.active {
-  background: #0f766e;
-  color: #fff;
-  border-color: #0f766e;
+  background: var(--color-primary);
+  color: var(--color-background-alt);
+  border-color: var(--color-primary);
+}
+
+@media (max-width: 768px) {
+  .topbar {
+    padding: 16px 20px;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  
+  .topbar-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+  
+  .orders-grid {
+    padding: 20px;
+    grid-template-columns: 1fr;
+  }
 }

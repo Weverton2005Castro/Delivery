@@ -7,6 +7,7 @@ import {
   getProducts,
   updateProduct,
 } from "../services/productsService";
+import { logoutAdmin, subscribeAdmins, removeAdmin } from "../firebase";
 import "./products-crud.css";
 
 const EMPTY_FORM = {
@@ -46,6 +47,8 @@ export default function ProductsCrudPage() {
   const [newForm, setNewForm] = useState(EMPTY_FORM);
   const [editForm, setEditForm] = useState(EMPTY_FORM);
   const [feedback, setFeedback] = useState("");
+  const [admins, setAdmins] = useState([]);
+  const [adminFeedback, setAdminFeedback] = useState("");
 
   async function loadProducts() {
     const list = await getProducts();
@@ -66,8 +69,15 @@ export default function ProductsCrudPage() {
         setLoading(false);
       });
 
+    const unsubscribeAdmins = subscribeAdmins((adminList) => {
+      if (isMounted) {
+        setAdmins(adminList);
+      }
+    });
+
     return () => {
       isMounted = false;
+      unsubscribeAdmins();
     };
   }, []);
 
@@ -149,13 +159,51 @@ export default function ProductsCrudPage() {
     }
   }
 
+  async function handleLogout() {
+    try {
+      await logoutAdmin();
+      window.location.href = "/login";
+    } catch (error) {
+      console.error("Erro ao fazer logout:", error);
+    }
+  }
+
+  async function handleRemoveAdmin(uid, email) {
+    const confirmed = window.confirm(`Tem certeza que deseja remover o acesso de admin para ${email}?`);
+    if (!confirmed) return;
+
+    try {
+      await removeAdmin(uid);
+      setAdminFeedback("Admin removido com sucesso.");
+      setTimeout(() => setAdminFeedback(""), 3000);
+    } catch (error) {
+      console.error("Erro ao remover admin:", error);
+      setAdminFeedback("Não foi possível remover o admin.");
+      setTimeout(() => setAdminFeedback(""), 3000);
+    }
+  }
+
+  function formatDate(timestamp) {
+    if (!timestamp) return 'Data não disponível';
+    return new Date(timestamp).toLocaleDateString('pt-BR', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+  }
+
   return (
     <main className="products-crud-page">
       <header className="topbar">
         <h1>Gerenciar Produtos</h1>
         <div className="products-crud-links">
-          <Link to="/admin">Ver pedidos</Link>
+          <Link to="/pedidos">Ver pedidos</Link>
           <Link to="/">Ir para catálogo</Link>
+          <button onClick={handleLogout} className="logout-button">
+            Sair
+          </button>
         </div>
       </header>
 
@@ -281,6 +329,34 @@ export default function ProductsCrudPage() {
                 </li>
               );
             })}
+          </ul>
+        )}
+      </section>
+
+      <section className="products-crud-section">
+        <h2>Administradores</h2>
+        {adminFeedback && <p className="products-feedback">{adminFeedback}</p>}
+
+        {admins.length === 0 ? (
+          <p>Nenhum administrador configurado.</p>
+        ) : (
+          <ul className="admins-list">
+            {admins.map((admin) => (
+              <li key={admin.uid} className="admin-item">
+                <div className="admin-info">
+                  <strong>{admin.email}</strong>
+                  <small>UID: {admin.uid}</small>
+                  <small>Adicionado em: {formatDate(admin.createdAt)}</small>
+                </div>
+                <button
+                  type="button"
+                  className="btn-danger"
+                  onClick={() => handleRemoveAdmin(admin.uid, admin.email)}
+                >
+                  Remover Acesso
+                </button>
+              </li>
+            ))}
           </ul>
         )}
       </section>

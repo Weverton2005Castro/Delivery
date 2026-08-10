@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import OrderCard from "../components/OrderCard";
 import { subscribeOrders, updateOrderStatus } from "../services/ordersService";
+import { logoutAdmin } from "../firebase";
 import "./admin.css";
 
 function normalizePhone(phone) {
@@ -53,11 +54,26 @@ export default function AdminPage() {
     openWhatsAppForStatus(order, status);
   }
 
+  async function handleLogout() {
+    try {
+      await logoutAdmin();
+      window.location.href = "/login";
+    } catch (error) {
+      console.error("Erro ao fazer logout:", error);
+    }
+  }
+
   return (
     <main className="admin-page">
       <header className="topbar">
         <h1>Gerenciar Status Pedidos</h1>
-        <Link to="/">Voltar ao catálogo</Link>
+        <div className="topbar-actions">
+          <Link to="/admin/produtos">Gerenciar Produtos</Link>
+          <Link to="/">Voltar ao catálogo</Link>
+          <button onClick={handleLogout} className="logout-button">
+            Sair
+          </button>
+        </div>
       </header>
 
       {loading ? (

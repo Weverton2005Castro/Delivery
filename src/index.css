@@ -2,12 +2,89 @@
   box-sizing: border-box;
 }
 
+:root {
+  /* Paleta de cores sofisticada e suave */
+  --color-primary: #5a7d7a;
+  --color-primary-dark: #4a6765;
+  --color-primary-light: #7a9d9a;
+  
+  --color-secondary: #8b7355;
+  --color-secondary-light: #a08060;
+  
+  --color-accent: #c9a87c;
+  --color-accent-light: #d4b896;
+  
+  --color-background: #f8f6f3;
+  --color-background-alt: #ffffff;
+  --color-background-muted: #f0ebe6;
+  
+  --color-text-primary: #2d2d2d;
+  --color-text-secondary: #5a5a5a;
+  --color-text-muted: #8a8a8a;
+  
+  --color-border: #e0dcd5;
+  --color-border-light: #ebe7e1;
+  
+  --color-success: #6b9080;
+  --color-success-light: #d4e8e0;
+  --color-warning: #e9c46a;
+  --color-warning-light: #f7ecdc;
+  --color-error: #c9a87c;
+  --color-error-light: #f5ebe0;
+  
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 8px 32px rgba(0, 0, 0, 0.12);
+  
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s ease;
+  --transition-slow: 0.35s ease;
+}
+
 body {
   margin: 0;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-family: "Segoe UI", "Inter", -apple-system, BlinkMacSystemFont, "Roboto", sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 button,
 input {
   font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: all var(--transition-normal);
+}
+
+input {
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(90, 125, 122, 0.1);
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--color-primary-dark);
 }
